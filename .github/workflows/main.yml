@@ -1,0 +1,23 @@
+name: Main Branch
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Run Tests
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-test.yml
+  
+  build-and-publish:
+    name: Build and Publish Docker Image
+    needs: test
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      push_image: true
+    permissions:
+      contents: read
+      packages: write
